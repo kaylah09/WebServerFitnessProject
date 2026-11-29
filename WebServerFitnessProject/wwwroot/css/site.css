@@ -52,7 +52,33 @@ body {
         padding: 30px;
         border-radius: 12px;
     }
-
+.about-banner {
+    background-color:  #40265d;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
+.purpose-section {
+    background-color: #1c1c24;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
+.purpose-heading {
+    color: #c4b5fd;
+}
+.name-heading1 {
+    color: #ec4899;
+}
+.name-heading2 {
+    color: #8b5cf6;
+}
+.name-heading3 {
+    color: #93c5fd;
+}
+.about-h2{
+    color: white;
+}
         .home-banner h1 {
             font-size: 32px;
             font-weight: bold;
