@@ -9,7 +9,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #17251d;
 }
 
 html {
@@ -20,3 +20,19 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.fitness-navbar {
+    background-color: #17251d;
+    padding: 15px 20px;
+}
+.fitness-navbar .navbar-brand {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: bold;
+    }
+.fitness-navbar .nav-link {
+        color: #ffffff;
+    }
+    .fitness-navbar .navbar-nav .nav-link:hover {
+        color: #a3e635;
+    }
