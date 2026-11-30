@@ -9,7 +9,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #17251d;
 }
 
 html {
@@ -18,5 +18,114 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background-color: #101014;
+}
+    .fitness-navbar {
+        background-color: #1c1c24;
+        padding: 15px 20px;
+    }
+
+        .fitness-navbar .navbar-brand {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .fitness-navbar .nav-link {
+            color: #ffffff;
+        }
+
+        .fitness-navbar .navbar-nav .nav-link:hover {
+            color: #8b5cf6;
+        }
+
+        .fitness-navbar .navbar-brand i {
+            color: #8b5cf6;
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+    .home-banner {
+        background: linear-gradient( 135deg, #242e51, #40265d, #672b53);
+        color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+    }
+.about-banner {
+    background-color:  #40265d;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
+.purpose-section {
+    background-color: #1c1c24;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
+.purpose-heading {
+    color: #c4b5fd;
+}
+.name-heading1 {
+    color: #ec4899;
+}
+.name-heading2 {
+    color: #8b5cf6;
+}
+.name-heading3 {
+    color: #93c5fd;
+}
+.about-h2{
+    color: white;
+}
+        .home-banner h1 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .home-banner p {
+            font-size: 18px;
+                  }
+.fitness-card {
+    background-color: #1c1c24;
+    color: #d1d5db;
+    border: 1px solid #30303d;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 100%;
+    transition: 0.3s;
+}
+
+    .fitness-card .card-img-top {
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .fitness-card .card-body {
+        padding: 20px;
+    }
+    .fitness-card .exercise-heading {
+        color: #c4b5fd;
+    }
+
+    .fitness-card .workout-heading {
+        color: #93c5fd;
+    }
+
+    .fitness-card:hover {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        cursor: pointer;
+    }
+.calendar-icon {
+    color: #a78bfa;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.todo-icon {
+    color: #f472b6;
+    font-size: 30px;
+    margin-bottom: 20px;
 }

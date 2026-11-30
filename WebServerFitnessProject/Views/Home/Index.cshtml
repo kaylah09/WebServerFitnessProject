@@ -2,7 +2,111 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="home-banner">
+    <p>YOUR FITNESS JOURNEY</p>
+
+    <h1>Build strength. Stay consistent.</h1>
+
+    <p>
+        Explore exercises, discover workout routines
+        and plan your fitness goals.
+    </p>
+ </div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+
+        <div class="card fitness-card">
+
+            <img src="~/images/dumbell.jpeg"
+                 class="card-img-top"
+                 alt="Gym dumbell" />
+
+            <div class="card-body">
+
+                <h3 class="exercise-heading">Exercise Library</h3>
+
+                <p>Explore exercises by muscle group.</p>
+
+                <a asp-controller="Exercise"
+                   asp-action="ExerciseLibrary"
+                   class="stretched-link"
+                  aria-label="Exercise Library"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card fitness-card">
+
+            <img src="~/images/equipment.jpeg"
+                 class="card-img-top"
+                 alt="Workout equipment" />
+
+            <div class="card-body">
+
+                <h3 class="workout-heading">Workout Routines</h3>
+
+                <p>Discover your next workout.</p>
+
+                <a asp-controller="Workout"
+                   asp-action="WorkoutRoutines"
+                   class="stretched-link"
+                   aria-label="Workout Routines"></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card fitness-card">
+            <div class="card-body">
+
+                <i class="fa-solid fa-calendar-days calendar-icon"></i>
+
+                <h3>Workout Calendar</h3>
+
+                <p>Plan your weekly workouts.</p>
+
+                <a asp-controller="Schedule"
+                   asp-action="Calendar"
+                   class="stretched-link"
+                   aria-label="Workout Calendar"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card fitness-card">
+            <div class="card-body">
+
+                <i class="fa-solid fa-list-check todo-icon"></i>
+
+                <h3>Fitness To-Do List</h3>
+
+                <p>Keep track of your fitness activities!</p>
+
+                <a asp-controller="Schedule"
+                   asp-action="TodoList"
+                   class="stretched-link"
+                   aria-label="Fitness To-Do List"></a>
+            </div>
+        </div>
+    
+</div>
+
+
+
+
+
+
+
 </div>
