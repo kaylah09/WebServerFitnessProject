@@ -1,0 +1,75 @@
+﻿@model IEnumerable<WebServerFitnessProject.Models.ScheduledWorkout>
+
+@{
+    ViewData["Title"] = "Workout To-Do List";
+}
+
+<div class="home-banner text-center">
+    <i class="fa-solid fa-list-check todo-icon"></i>
+    <h1>Workout To-Do List</h1>
+    <p>Plan your workouts and track your progress!</p>
+</div>
+
+<div class="purpose-section mt-4">
+    <h2 class="purpose-heading">Add a Workout Task</h2>
+
+    <form asp-controller="Schedule" asp-action="AddTask" method="post">
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Workout Category</label>
+                <select name="workoutCategoryId"
+                        asp-items="ViewBag.WorkoutCategories"
+                        class="form-select" required>
+                    <option value="">Select a workout</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Workout Date</label>
+                <input type="date" name="scheduledDate"
+                       class="form-control" required />
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    Add Task
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<h2 class="about-h2 mt-4 mb-3">My Workout Tasks</h2>
+
+@if (!Model.Any())
+{
+    <div class="card fitness-card">
+        <div class="card-body text-center">
+            <p>No workout tasks yet.</p>
+            <p>Add your first workout to get started!</p>
+        </div>
+    </div>
+}
+else
+{
+    @foreach (var workout in Model)
+    {
+        <div class="card fitness-card mb-3">
+            <div class="card-body">
+                <h4>@workout.WorkoutCategory.Name</h4>
+
+                <p>
+                    <strong>Date:</strong>
+                    @workout.ScheduledDate.ToString("MMMM dd, yyyy")
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    @(workout.IsCompleted ? "Completed" : "Pending")
+                </p>
+            </div>
+        </div>
+    }
+}
