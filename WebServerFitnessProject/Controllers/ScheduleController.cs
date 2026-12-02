@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using WebServerFitnessProject.Models;
 
 namespace WebServerFitnessProject.Controllers
@@ -26,13 +24,7 @@ namespace WebServerFitnessProject.Controllers
 
         public IActionResult TodoList()
         {
-            ViewBag.WorkoutCategories = new SelectList(
-                _context.WorkoutCategories.ToList(),
-                "WorkoutCategoryId",
-                "Name");
-
             var workouts = _context.ScheduledWorkouts
-                .Include(w => w.WorkoutCategory)
                 .OrderBy(w => w.ScheduledDate)
                 .ToList();
 
@@ -41,24 +33,39 @@ namespace WebServerFitnessProject.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult AddTask(int workoutCategoryId, DateTime scheduledDate)
+        public IActionResult AddTask(string title, DateTime scheduledDate)
         {
-            if (scheduledDate == default ||
-                !_context.WorkoutCategories.Any(w =>
-                    w.WorkoutCategoryId == workoutCategoryId))
+            if (string.IsNullOrWhiteSpace(title) ||
+                scheduledDate == default)
             {
                 return RedirectToAction("TodoList");
             }
 
             var workout = new ScheduledWorkout
             {
-                WorkoutCategoryId = workoutCategoryId,
+                Title = title.Trim(),
                 ScheduledDate = scheduledDate,
                 IsCompleted = false
             };
 
             _context.ScheduledWorkouts.Add(workout);
             _context.SaveChanges();
+
+            return RedirectToAction("TodoList");
+        }
+
+        // Mark a workout as completed or pending
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CompleteTask(int id)
+        {
+            var workout = _context.ScheduledWorkouts.Find(id);
+
+            if (workout != null)
+            {
+                workout.IsCompleted = !workout.IsCompleted;
+                _context.SaveChanges();
+            }
 
             return RedirectToAction("TodoList");
         }
