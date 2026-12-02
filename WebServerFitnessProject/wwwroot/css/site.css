@@ -58,6 +58,12 @@ body {
     padding: 30px;
     border-radius: 12px;
 }
+.exercise-banner {
+    background-color: #672b53;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+}
 .purpose-section {
     background-color: #1c1c24;
     color: #ffffff;
