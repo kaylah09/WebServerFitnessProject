@@ -116,7 +116,11 @@ namespace WebServerFitnessProject.Migrations
                     b.Property<DateTime>("ScheduledDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("WorkoutCategoryId")
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("WorkoutCategoryId")
                         .HasColumnType("int");
 
                     b.HasKey("ScheduledWorkoutId");
@@ -181,9 +185,7 @@ namespace WebServerFitnessProject.Migrations
                 {
                     b.HasOne("WebServerFitnessProject.Models.WorkoutCategory", "WorkoutCategory")
                         .WithMany()
-                        .HasForeignKey("WorkoutCategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("WorkoutCategoryId");
 
                     b.Navigation("WorkoutCategory");
                 });

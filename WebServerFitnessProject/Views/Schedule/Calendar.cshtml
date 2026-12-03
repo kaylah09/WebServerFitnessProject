@@ -1,0 +1,616 @@
+﻿
+@model IEnumerable<WebServerFitnessProject.Models.ScheduledWorkout>
+
+@{
+    ViewData["Title"] = "Workout Calendar";
+
+    var currentMonth = (DateTime)ViewBag.CurrentMonth;
+    var previousMonth = (DateTime)ViewBag.PreviousMonth;
+    var nextMonth = (DateTime)ViewBag.NextMonth;
+    var selectedDate = (DateTime)ViewBag.SelectedDate;
+    var today = (DateTime)ViewBag.Today;
+
+    var daysInMonth = DateTime.DaysInMonth(
+        currentMonth.Year, currentMonth.Month);
+
+    var startOffset = (int)currentMonth.DayOfWeek;
+
+    var totalCells = ((startOffset + daysInMonth + 6) / 7) * 7;
+
+    var selectedWorkouts = Model
+        .Where(w => w.ScheduledDate.Date == selectedDate.Date)
+        .ToList();
+
+    var dayNames = new[] {
+        "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"
+    };
+}
+
+<style>
+
+    /* Compact Calendar Banner */
+    .calendar-banner {
+        padding: 12px 20px;
+        border-radius: 12px;
+    }
+
+    .calendar-banner h1 {
+        font-size: 26px;
+        margin-bottom: 3px;
+    }
+
+    .calendar-banner p {
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .calendar-banner .calendar-icon {
+        font-size: 30px;
+        margin: 0;
+    }
+
+    /* Compact Statistics */
+    .calendar-stats {
+        background-color: #1c1c24;
+        border: 1px solid #30303d;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .calendar-stat {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .calendar-stat-number {
+        font-size: 21px;
+        font-weight: 600;
+    }
+
+    /* Calendar Container */
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-month-heading {
+        font-size: 22px;
+        margin: 0;
+    }
+
+    /* Calendar Grid */
+    .workout-calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .calendar-day-heading {
+        text-align: center;
+        color: #c4b5fd;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 4px 0;
+    }
+
+    .calendar-day {
+        height: clamp(48px, 8vh, 65px);
+        background-color: #1c1c24;
+        border: 1px solid #30303d;
+        border-radius: 7px;
+        padding: 4px 6px;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        overflow: hidden;
+        transition: background-color 0.2s,
+                    border-color 0.2s;
+    }
+
+    .calendar-day:hover {
+        background-color: #30243e;
+        border-color: #8b5cf6;
+        color: white;
+    }
+
+    .calendar-empty-day {
+        height: clamp(48px, 8vh, 65px);
+        background-color: #17171d;
+        border-radius: 7px;
+        opacity: 0.5;
+    }
+
+    .calendar-today {
+        border: 2px solid #a78bfa;
+    }
+
+    .calendar-selected {
+        background-color: #35264e;
+        border: 2px solid #c4b5fd;
+    }
+
+    .calendar-day-number {
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 16px;
+    }
+
+    .calendar-workout {
+        font-size: 11px;
+        padding: 2px 5px;
+        border-radius: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        line-height: 15px;
+    }
+
+    .calendar-pending {
+        background-color: #443366;
+        color: #ddd6fe;
+    }
+
+    .calendar-completed {
+        background-color: #14532d;
+        color: #86efac;
+    }
+
+    .calendar-more {
+        font-size: 10px;
+        color: #c4b5fd;
+        line-height: 12px;
+    }
+
+    .calendar-legend-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 4px;
+    }
+
+    .calendar-mobile-dots {
+        display: none;
+    }
+
+    /* Selected Date Section */
+    .calendar-selected-heading {
+        font-size: 20px;
+    }
+
+    /* Mobile Responsive Layout */
+    @@media (max-width: 767px) {
+
+        .calendar-banner {
+            padding: 10px;
+        }
+
+        .calendar-banner h1 {
+            font-size: 21px;
+        }
+
+        .calendar-banner p {
+            font-size: 12px;
+        }
+
+        .calendar-banner .calendar-icon {
+            font-size: 24px;
+        }
+
+        .calendar-stat {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .calendar-stat-number {
+            font-size: 18px;
+        }
+
+        .calendar-stat small {
+            font-size: 11px;
+        }
+
+        .calendar-container {
+            padding: 8px;
+        }
+
+        .calendar-month-heading {
+            font-size: 17px;
+        }
+
+        .workout-calendar-grid {
+            gap: 3px;
+        }
+
+        .calendar-day,
+        .calendar-empty-day {
+            height: 43px;
+            padding: 3px;
+            border-radius: 5px;
+        }
+
+        .calendar-day-heading {
+            font-size: 10px;
+        }
+
+        .calendar-day-number {
+            font-size: 12px;
+        }
+
+        .calendar-workout,
+        .calendar-more {
+            display: none;
+        }
+
+        .calendar-mobile-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+
+        .calendar-mobile-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .calendar-selected-heading {
+            font-size: 17px;
+        }
+    }
+
+</style>
+
+<!-- Compact Calendar Banner -->
+<div class="home-banner calendar-banner">
+
+    <div class="d-flex align-items-center gap-3">
+
+        <i class="fa-solid fa-calendar-days calendar-icon"></i>
+
+        <div>
+            <h1>Workout Calendar</h1>
+
+            <p>Plan your workouts and stay consistent!</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Compact Monthly Statistics -->
+<div class="calendar-stats mt-3 mb-3">
+
+    <div class="row g-2 text-center">
+
+        <div class="col-4">
+
+            <div class="calendar-stat">
+
+                <span class="calendar-stat-number"
+                      style="color: #c4b5fd;">
+
+                    @Model.Count()
+
+                </span>
+
+                <small>Total Workouts</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-4">
+
+            <div class="calendar-stat">
+
+                <span class="calendar-stat-number"
+                      style="color: #fbbf24;">
+
+                    @Model.Count(w => !w.IsCompleted)
+
+                </span>
+
+                <small>Pending</small>
+
+            </div>
+
+        </div>
+
+        <div class="col-4">
+
+            <div class="calendar-stat">
+
+                <span class="calendar-stat-number"
+                      style="color: #4ade80;">
+
+                    @Model.Count(w => w.IsCompleted)
+
+                </span>
+
+                <small>Completed</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Calendar Section -->
+<div class="purpose-section calendar-container">
+
+    <!-- Month Navigation -->
+    <div class="d-flex flex-wrap align-items-center
+                justify-content-between gap-2 mb-2">
+
+        <a asp-controller="Schedule"
+           asp-action="Calendar"
+           asp-route-year="@previousMonth.Year"
+           asp-route-month="@previousMonth.Month"
+           class="btn btn-sm btn-outline-light"
+           aria-label="Previous month">
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+        </a>
+
+        <h2 class="purpose-heading calendar-month-heading">
+
+            @currentMonth.ToString("MMMM yyyy")
+
+        </h2>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <!-- Today Button -->
+            <a asp-controller="Schedule"
+               asp-action="Calendar"
+               asp-route-year="@today.Year"
+               asp-route-month="@today.Month"
+               asp-route-selectedDate="@today.ToString("yyyy-MM-dd")"
+               class="btn btn-sm btn-outline-light">
+
+                Today
+
+            </a>
+
+            <!-- Next Month Button -->
+            <a asp-controller="Schedule"
+               asp-action="Calendar"
+               asp-route-year="@nextMonth.Year"
+               asp-route-month="@nextMonth.Month"
+               class="btn btn-sm btn-outline-light"
+               aria-label="Next month">
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Calendar Grid -->
+    <div class="workout-calendar-grid">
+
+        @foreach (var dayName in dayNames)
+        {
+            <div class="calendar-day-heading">
+                @dayName
+            </div>
+        }
+
+        @for (int cell = 0; cell < totalCells; cell++)
+        {
+            var day = cell - startOffset + 1;
+
+            if (day < 1 || day > daysInMonth)
+            {
+                <div class="calendar-empty-day"></div>
+            }
+            else
+            {
+                var date = new DateTime(
+                    currentMonth.Year,
+                    currentMonth.Month,
+                    day);
+
+                var dailyWorkouts = Model
+                    .Where(w => w.ScheduledDate.Date == date.Date)
+                    .ToList();
+
+                var isToday = date.Date == today.Date;
+                var isSelected = date.Date == selectedDate.Date;
+
+                <a asp-controller="Schedule"
+                   asp-action="Calendar"
+                   asp-route-year="@date.Year"
+                   asp-route-month="@date.Month"
+                   asp-route-selectedDate="@date.ToString("yyyy-MM-dd")"
+                   aria-label="@($"{date:MMMM dd, yyyy}, {dailyWorkouts.Count} workouts")"
+                   class="calendar-day
+                   @(isToday ? "calendar-today" : "")
+                   @(isSelected ? "calendar-selected" : "")">
+
+                    <span class="calendar-day-number">
+
+                        @day
+
+                    </span>
+
+                    <!-- Desktop Workout Name -->
+                    @foreach (var workout in dailyWorkouts.Take(1))
+                    {
+                        <div class="calendar-workout
+                             @(workout.IsCompleted
+                             ? "calendar-completed"
+                             : "calendar-pending")"
+                             title="@workout.Title">
+
+                            @workout.Title
+
+                        </div>
+                    }
+
+                    @if (dailyWorkouts.Count > 1)
+                    {
+                        <span class="calendar-more">
+
+                            +@(dailyWorkouts.Count - 1) more
+
+                        </span>
+                    }
+
+                    <!-- Mobile Workout Indicators -->
+                    <div class="calendar-mobile-dots">
+
+                        @if (dailyWorkouts.Any(w => !w.IsCompleted))
+                        {
+                            <span style="background-color: #a78bfa;">
+                            </span>
+                        }
+
+                        @if (dailyWorkouts.Any(w => w.IsCompleted))
+                        {
+                            <span style="background-color: #4ade80;">
+                            </span>
+                        }
+
+                    </div>
+
+                </a>
+            }
+        }
+
+    </div>
+
+    <!-- Calendar Legend -->
+    <div class="d-flex flex-wrap justify-content-center
+                gap-3 mt-2">
+
+        <small>
+
+            <span class="calendar-legend-dot"
+                  style="background-color: #a78bfa;">
+            </span>
+
+            Pending
+
+        </small>
+
+        <small>
+
+            <span class="calendar-legend-dot"
+                  style="background-color: #4ade80;">
+            </span>
+
+            Completed
+
+        </small>
+
+    </div>
+
+</div>
+
+<!-- Selected Date Workouts -->
+<div class="mt-3 mb-3">
+
+    <div class="d-flex flex-wrap align-items-center
+                justify-content-between gap-2 mb-2">
+
+        <h2 class="about-h2 calendar-selected-heading mb-0">
+
+            <i class="fa-solid fa-calendar-day me-1"
+               style="color: #a78bfa;"></i>
+
+            @selectedDate.ToString("MMMM dd, yyyy")
+
+        </h2>
+
+        <a asp-controller="Schedule"
+           asp-action="TodoList"
+           class="btn btn-sm btn-primary">
+
+            <i class="fa-solid fa-list-check me-1"></i>
+
+            Manage Workouts
+
+        </a>
+
+    </div>
+
+    @if (!selectedWorkouts.Any())
+    {
+        <div class="card fitness-card">
+
+            <div class="card-body text-center py-3">
+
+                <i class="fa-solid fa-calendar-xmark me-2"
+                   style="color: #a78bfa;"></i>
+
+                <span>No workouts scheduled for this date.</span>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        @foreach (var workout in selectedWorkouts)
+        {
+            <div class="card fitness-card mb-2">
+
+                <div class="card-body p-2 p-md-3">
+
+                    <div class="d-flex flex-wrap
+                                align-items-center gap-2">
+
+                        <div class="p-2 rounded-3"
+                             style="background-color: #35264e;">
+
+                            <i class="fa-solid fa-dumbbell"
+                               style="color: #c4b5fd;"></i>
+
+                        </div>
+
+                        <div class="flex-grow-1"
+                             style="min-width: 0;">
+
+                            <h6 class="text-white mb-0 text-break
+                                @(workout.IsCompleted
+                                ? "text-decoration-line-through"
+                                : "")">
+
+                                @workout.Title
+
+                            </h6>
+
+                        </div>
+
+                        <span class="badge rounded-pill
+                            @(workout.IsCompleted
+                            ? "bg-success"
+                            : "bg-warning text-dark")">
+
+                            @(workout.IsCompleted
+                            ? "Completed"
+                            : "Pending")
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    }
+
+</div>

@@ -1,0 +1,406 @@
+﻿@model IEnumerable<WebServerFitnessProject.Models.ScheduledWorkout>
+
+@{
+    ViewData["Title"] = "Workout To-Do List";
+
+    var totalTasks = (int)ViewBag.TotalTasks;
+    var completedTasks = (int)ViewBag.CompletedTasks;
+    var pendingTasks = (int)ViewBag.PendingTasks;
+    var progress = (int)ViewBag.Progress;
+    var currentFilter = (string)ViewBag.CurrentFilter;
+}
+
+<div class="home-banner text-center">
+    <i class="fa-solid fa-list-check todo-icon"></i>
+    <h1>Workout To-Do List</h1>
+    <p>Plan your workouts and track your progress!</p>
+</div>
+
+<!-- Add Workout Task -->
+<div class="purpose-section mt-4">
+    <h2 class="purpose-heading">Add a Workout Task</h2>
+
+    <form asp-controller="Schedule"
+          asp-action="AddTask"
+          method="post">
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label" for="title">
+                    Workout Name
+                </label>
+
+                <input type="text"
+                       id="title"
+                       name="title"
+                       class="form-control"
+                       placeholder="Enter your workout task"
+                       required />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="scheduledDate">
+                    Workout Date
+                </label>
+
+                <input type="date"
+                       id="scheduledDate"
+                       name="scheduledDate"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    <i class="fa-solid fa-plus me-1"></i>
+                    Add Task
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<h2 class="about-h2 mt-4 mb-3">My Workout Tasks</h2>
+
+<!-- Workout Statistics -->
+<div class="row g-2 mb-3 text-center">
+
+    <div class="col-4">
+        <div class="card fitness-card h-100">
+            <div class="card-body p-2 p-md-3">
+                <h3 style="color: #c4b5fd;">@totalTasks</h3>
+                <small>Total Tasks</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="card fitness-card h-100">
+            <div class="card-body p-2 p-md-3">
+                <h3 style="color: #fbbf24;">@pendingTasks</h3>
+                <small>Pending</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="card fitness-card h-100">
+            <div class="card-body p-2 p-md-3">
+                <h3 style="color: #4ade80;">@completedTasks</h3>
+                <small>Completed</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Workout Progress -->
+<div class="mb-4">
+
+    <div class="d-flex justify-content-between mb-2">
+        <small>Workout Progress</small>
+
+        <small style="color: #c4b5fd;">
+            @(progress)%
+        </small>
+    </div>
+
+    <div class="progress"
+         style="height: 8px; background-color: #30273e;">
+
+        <div class="progress-bar"
+             role="progressbar"
+             style="width: @(progress)%; background-color: #8b5cf6;"
+             aria-label="Workout progress"
+             aria-valuenow="@progress"
+             aria-valuemin="0"
+             aria-valuemax="100">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Workout Filters -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+
+    <a asp-controller="Schedule"
+       asp-action="TodoList"
+       asp-route-filter="All"
+       class="btn @(currentFilter == "All" ? "btn-primary" : "btn-outline-light")">
+
+        All (@totalTasks)
+
+    </a>
+
+    <a asp-controller="Schedule"
+       asp-action="TodoList"
+       asp-route-filter="Pending"
+       class="btn @(currentFilter == "Pending" ? "btn-warning" : "btn-outline-warning")">
+
+        Pending (@pendingTasks)
+
+    </a>
+
+    <a asp-controller="Schedule"
+       asp-action="TodoList"
+       asp-route-filter="Completed"
+       class="btn @(currentFilter == "Completed" ? "btn-success" : "btn-outline-success")">
+
+        Completed (@completedTasks)
+
+    </a>
+
+</div>
+
+<!-- Workout Task List -->
+@if (!Model.Any())
+{
+    <div class="card fitness-card">
+        <div class="card-body text-center py-4">
+
+            <i class="fa-solid fa-clipboard-list fa-2x mb-3"
+               style="color: #a78bfa;"></i>
+
+            @if (totalTasks == 0)
+            {
+                <h5>No workout tasks yet</h5>
+
+                <p class="mb-0">
+                    Add your first workout to get started!
+                </p>
+            }
+            else
+            {
+                <h5>No @currentFilter.ToLower() workouts</h5>
+
+                <p class="mb-0">
+                    No workout tasks match this filter.
+                </p>
+            }
+
+        </div>
+    </div>
+}
+else
+{
+    @foreach (var workout in Model)
+    {
+        var editId = $"editWorkout{workout.ScheduledWorkoutId}";
+
+        <div class="card fitness-card mb-3">
+            <div class="card-body p-3">
+
+                <div class="row align-items-center g-3">
+
+                    <!-- Workout Information -->
+                    <div class="col-12 col-lg">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="p-3 rounded-3 flex-shrink-0"
+                                 style="background-color: #35264e;">
+
+                                <i class="fa-solid fa-dumbbell"
+                                   style="color: #c4b5fd;"></i>
+
+                            </div>
+
+                            <div style="min-width: 0;">
+
+                                <h5 class="text-white mb-1 text-break
+                                    @(workout.IsCompleted ? "text-decoration-line-through" : "")">
+
+                                    @workout.Title
+
+                                </h5>
+
+                                <small>
+                                    <i class="fa-solid fa-calendar-days me-1"
+                                       style="color: #a78bfa;"></i>
+
+                                    @workout.ScheduledDate.ToString("MMM dd, yyyy")
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Workout Status and Actions -->
+                    <div class="col-12 col-lg-auto">
+
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+
+                            <!-- Status -->
+                            <span class="badge rounded-pill
+                                @(workout.IsCompleted ? "bg-success" : "bg-warning text-dark")">
+
+                                @(workout.IsCompleted ? "Completed" : "Pending")
+
+                            </span>
+
+                            <!-- Complete or Undo -->
+                            <form asp-controller="Schedule"
+                                  asp-action="CompleteTask"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@workout.ScheduledWorkoutId" />
+
+                                <input type="hidden"
+                                       name="filter"
+                                       value="@currentFilter" />
+
+                                <button type="submit"
+                                        class="btn btn-sm @(workout.IsCompleted ? "btn-outline-warning" : "btn-outline-success")">
+
+                                    <i class="fa-solid @(workout.IsCompleted ? "fa-rotate-left" : "fa-check") me-1"></i>
+
+                                    @(workout.IsCompleted ? "Undo" : "Complete")
+
+                                </button>
+
+                            </form>
+
+                            <!-- Edit Button -->
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-light"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#@editId"
+                                    aria-expanded="false"
+                                    aria-controls="@editId">
+
+                                <i class="fa-solid fa-pen-to-square me-1"></i>
+                                Edit
+
+                            </button>
+
+                            <!-- Delete Button -->
+                            <form asp-controller="Schedule"
+                                  asp-action="DeleteTask"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to delete this workout?');">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@workout.ScheduledWorkoutId" />
+
+                                <input type="hidden"
+                                       name="filter"
+                                       value="@currentFilter" />
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+
+                                    <i class="fa-solid fa-trash me-1"></i>
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Expandable Edit Form -->
+                <div class="collapse mt-3" id="@editId">
+
+                    <div class="p-3 rounded-3"
+                         style="background-color: #252530; border: 1px solid #403650;">
+
+                        <h5 style="color: #c4b5fd;">
+                            Edit Workout
+                        </h5>
+
+                        <form asp-controller="Schedule"
+                              asp-action="EditTask"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@workout.ScheduledWorkoutId" />
+
+                            <input type="hidden"
+                                   name="filter"
+                                   value="@currentFilter" />
+
+                            <div class="row g-3">
+
+                                <div class="col-md-7">
+
+                                    <label class="form-label"
+                                           for="title-@workout.ScheduledWorkoutId">
+                                        Workout Name
+                                    </label>
+
+                                    <input type="text"
+                                           id="title-@workout.ScheduledWorkoutId"
+                                           name="title"
+                                           class="form-control"
+                                           value="@workout.Title"
+                                           required />
+
+                                </div>
+
+                                <div class="col-md-5">
+
+                                    <label class="form-label"
+                                           for="date-@workout.ScheduledWorkoutId">
+                                        Workout Date
+                                    </label>
+
+                                    <input type="date"
+                                           id="date-@workout.ScheduledWorkoutId"
+                                           name="scheduledDate"
+                                           class="form-control"
+                                           value="@workout.ScheduledDate.ToString("yyyy-MM-dd")"
+                                           required />
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <div class="d-flex flex-wrap gap-2 justify-content-end">
+
+                                        <button type="button"
+                                                class="btn btn-outline-light"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#@editId">
+
+                                            Cancel
+
+                                        </button>
+
+                                        <button type="submit"
+                                                class="btn btn-primary">
+
+                                            <i class="fa-solid fa-floppy-disk me-1"></i>
+                                            Save Changes
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    }
+}
