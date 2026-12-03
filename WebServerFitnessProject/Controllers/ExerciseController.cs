@@ -6,43 +6,43 @@ namespace WebServerFitnessProject.Controllers
 {
     public class ExerciseController : Controller
     {
-        public class ExerciseController : Controller
-        {
-            private DatabaseContext context;
+        private readonly DatabaseContext context;
 
-            public ExerciseController(DatabaseContext ctx)
-            {
-                context = ctx;
-            }
-        }
-        public IActionResult ExerciseLibrary()
+        public ExerciseController(DatabaseContext ctx)
         {
-            return View();
+            context = ctx;
         }
 
-        public IActionResult ExerciseLibrary(string id = "All")
+        public IActionResult ExerciseLibrary(int id = 0)
         {
             List<Exercise> exercises;
-            if (id == "All")
+
+            if (id == 0)
             {
                 exercises = context.Exercises
                     .Include(e => e.MuscleGroup)
-                    .OrderBy(e => e.ExerciseId).ToList();
-        }
-
+                    .OrderBy(e => e.ExerciseId)
+                    .ToList();
+            }
             else
             {
                 exercises = context.Exercises
                     .Include(e => e.MuscleGroup)
-                    .Where (e => e.MuscleGroup.Name == id)
-                    .OrderBy (e => e.Name).ToList
+                    .Where(e => e.MuscleGroupId == id)
+                    .OrderBy(e => e.Name)
+                    .ToList();
             }
-        var model = new ExerciseLibraryViewModel
-        {
-            Exercises = exercises,
-            MuscleGroups = MuscleGroups,
-            selectedMuscleGroup = id
+
+            var model = new ExerciseLibraryViewModel
+            {
+                Exercises = exercises,
+                MuscleGroups = context.MuscleGroups
+                    .OrderBy(m => m.Name)
+                    .ToList(),
+                selectedMuscleGroup = id
+            };
+
+            return View(model);
         }
-        return View(model);
-        }
+    }
 }
