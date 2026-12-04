@@ -247,6 +247,152 @@ namespace WebServerFitnessProject.Migrations
                     b.HasIndex("WorkoutCategoryId");
 
                     b.ToTable("ExerciseRoutines");
+
+                    b.HasData(
+                        new
+                        {
+                            ExerciseRoutineId = 1,
+                            ExerciseId = 1,
+                            Reps = 10,
+                            Sets = 3,
+                            WorkoutCategoryId = 1
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 2,
+                            ExerciseId = 2,
+                            Reps = 15,
+                            Sets = 3,
+                            WorkoutCategoryId = 1
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 3,
+                            ExerciseId = 3,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 1
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 4,
+                            ExerciseId = 4,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 2
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 5,
+                            ExerciseId = 5,
+                            Reps = 8,
+                            Sets = 3,
+                            WorkoutCategoryId = 2
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 6,
+                            ExerciseId = 6,
+                            Reps = 10,
+                            Sets = 3,
+                            WorkoutCategoryId = 2
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 7,
+                            ExerciseId = 7,
+                            Reps = 10,
+                            Sets = 4,
+                            WorkoutCategoryId = 3
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 8,
+                            ExerciseId = 8,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 3
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 9,
+                            ExerciseId = 9,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 3
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 10,
+                            ExerciseId = 10,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 4
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 11,
+                            ExerciseId = 11,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 4
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 12,
+                            ExerciseId = 12,
+                            Reps = 10,
+                            Sets = 3,
+                            WorkoutCategoryId = 4
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 13,
+                            ExerciseId = 13,
+                            Reps = 10,
+                            Sets = 3,
+                            WorkoutCategoryId = 5
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 14,
+                            ExerciseId = 14,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 5
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 15,
+                            ExerciseId = 15,
+                            Reps = 12,
+                            Sets = 3,
+                            WorkoutCategoryId = 5
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 16,
+                            ExerciseId = 16,
+                            Reps = 1,
+                            Sets = 3,
+                            WorkoutCategoryId = 6
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 17,
+                            ExerciseId = 17,
+                            Reps = 15,
+                            Sets = 3,
+                            WorkoutCategoryId = 6
+                        },
+                        new
+                        {
+                            ExerciseRoutineId = 18,
+                            ExerciseId = 18,
+                            Reps = 20,
+                            Sets = 3,
+                            WorkoutCategoryId = 6
+                        });
                 });
 
             modelBuilder.Entity("WebServerFitnessProject.Models.MuscleGroup", b =>
@@ -345,6 +491,44 @@ namespace WebServerFitnessProject.Migrations
                     b.HasKey("WorkoutCategoryId");
 
                     b.ToTable("WorkoutCategories");
+
+                    b.HasData(
+                        new
+                        {
+                            WorkoutCategoryId = 1,
+                            Description = "Exercises targeting the chest muscles.",
+                            Name = "Chest Day"
+                        },
+                        new
+                        {
+                            WorkoutCategoryId = 2,
+                            Description = "Exercises targeting the back muscles.",
+                            Name = "Back Day"
+                        },
+                        new
+                        {
+                            WorkoutCategoryId = 3,
+                            Description = "Exercises targeting the lower body.",
+                            Name = "Leg Day"
+                        },
+                        new
+                        {
+                            WorkoutCategoryId = 4,
+                            Description = "Exercises targeting the biceps and triceps.",
+                            Name = "Arm Day"
+                        },
+                        new
+                        {
+                            WorkoutCategoryId = 5,
+                            Description = "Exercises targeting the shoulder muscles.",
+                            Name = "Shoulder Day"
+                        },
+                        new
+                        {
+                            WorkoutCategoryId = 6,
+                            Description = "Exercises targeting the core muscles.",
+                            Name = "Core Day"
+                        });
                 });
 
             modelBuilder.Entity("WebServerFitnessProject.Models.Exercise", b =>

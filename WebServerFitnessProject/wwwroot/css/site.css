@@ -221,7 +221,7 @@ body {
 }
 
 .routine-banner {
-    background-color: #40305f;
+    background:linear-gradient(135deg, #672b53, #40265d, #242e51);
     padding: 40px;
     border-radius: 12px;
     color: white;
@@ -248,4 +248,7 @@ body {
 
 .routine-card hr {
     border-color: #71717a;
+}
+.workout-heading{
+    color: white;
 }

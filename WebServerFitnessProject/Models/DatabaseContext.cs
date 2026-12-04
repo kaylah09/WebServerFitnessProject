@@ -203,6 +203,202 @@ namespace WebServerFitnessProject.Models
                     MuscleGroupId = 6
                 }
             );
+            modelBuilder.Entity<WorkoutCategory>().HasData(
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 1,
+        Name = "Chest Day",
+        Description = "Exercises targeting the chest muscles."
+    },
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 2,
+        Name = "Back Day",
+        Description = "Exercises targeting the back muscles."
+    },
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 3,
+        Name = "Leg Day",
+        Description = "Exercises targeting the lower body."
+    },
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 4,
+        Name = "Arm Day",
+        Description = "Exercises targeting the biceps and triceps."
+    },
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 5,
+        Name = "Shoulder Day",
+        Description = "Exercises targeting the shoulder muscles."
+    },
+    new WorkoutCategory
+    {
+        WorkoutCategoryId = 6,
+        Name = "Core Day",
+        Description = "Exercises targeting the core muscles."
+    }
+);
+            modelBuilder.Entity<ExerciseRoutine>().HasData(
+
+    // Chest Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 1,
+        WorkoutCategoryId = 1,
+        ExerciseId = 1,
+        Sets = 3,
+        Reps = 10
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 2,
+        WorkoutCategoryId = 1,
+        ExerciseId = 2,
+        Sets = 3,
+        Reps = 15
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 3,
+        WorkoutCategoryId = 1,
+        ExerciseId = 3,
+        Sets = 3,
+        Reps = 12
+    },
+
+    // Back Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 4,
+        WorkoutCategoryId = 2,
+        ExerciseId = 4,
+        Sets = 3,
+        Reps = 12
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 5,
+        WorkoutCategoryId = 2,
+        ExerciseId = 5,
+        Sets = 3,
+        Reps = 8
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 6,
+        WorkoutCategoryId = 2,
+        ExerciseId = 6,
+        Sets = 3,
+        Reps = 10
+    },
+
+    // Leg Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 7,
+        WorkoutCategoryId = 3,
+        ExerciseId = 7,
+        Sets = 4,
+        Reps = 10
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 8,
+        WorkoutCategoryId = 3,
+        ExerciseId = 8,
+        Sets = 3,
+        Reps = 12
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 9,
+        WorkoutCategoryId = 3,
+        ExerciseId = 9,
+        Sets = 3,
+        Reps = 12
+    },
+
+    // Arm Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 10,
+        WorkoutCategoryId = 4,
+        ExerciseId = 10,
+        Sets = 3,
+        Reps = 12
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 11,
+        WorkoutCategoryId = 4,
+        ExerciseId = 11,
+        Sets = 3,
+        Reps = 12
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 12,
+        WorkoutCategoryId = 4,
+        ExerciseId = 12,
+        Sets = 3,
+        Reps = 10
+    },
+
+    // Shoulder Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 13,
+        WorkoutCategoryId = 5,
+        ExerciseId = 13,
+        Sets = 3,
+        Reps = 10
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 14,
+        WorkoutCategoryId = 5,
+        ExerciseId = 14,
+        Sets = 3,
+        Reps = 12
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 15,
+        WorkoutCategoryId = 5,
+        ExerciseId = 15,
+        Sets = 3,
+        Reps = 12
+    },
+
+    // Core Day
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 16,
+        WorkoutCategoryId = 6,
+        ExerciseId = 16,
+        Sets = 3,
+        Reps = 1
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 17,
+        WorkoutCategoryId = 6,
+        ExerciseId = 17,
+        Sets = 3,
+        Reps = 15
+    },
+    new ExerciseRoutine
+    {
+        ExerciseRoutineId = 18,
+        WorkoutCategoryId = 6,
+        ExerciseId = 18,
+        Sets = 3,
+        Reps = 20
+    }
+);
         }
     }
 }
