@@ -13,34 +13,39 @@ namespace WebServerFitnessProject.Controllers
             context = ctx;
         }
 
-        public IActionResult ExerciseLibrary(string id = "All")
+        public IActionResult ExerciseLibrary(string id = "All", string difficulty = "All", string search = "")
         {
             List<Exercise> exercises;
 
-            if (id == "All")
+
+            IQueryable<Exercise> query = context.Exercises.Include(e => e.MuscleGroup);
+
+            if (id != "All")
             {
-                exercises = context.Exercises
-                    .Include(e => e.MuscleGroup)
-                    .OrderBy(e => e.Name)
-                    .ToList();
+                query = query.Where(e => e.MuscleGroup.Name == id);
             }
-            else
+            
+            if (difficulty != "All")
             {
-                exercises = context.Exercises
-                    .Include(e => e.MuscleGroup)
-                    .Where(e => e.MuscleGroup.Name == id)
-                    .OrderBy(e => e.Name)
-                    .ToList();
+                query = query.Where(e => e.DifficultyLevel == difficulty);
             }
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                query = query.Where(e => e.Name.Contains(search.Trim()));
+            }
+                
 
             var model = new ExerciseLibraryViewModel
             {
-                Exercises = exercises,
+                Exercises = query.OrderBy(e => e.Name).ToList(),
                 MuscleGroups = context.MuscleGroups
                     .OrderBy(m => m.Name)
                     .ToList(),
 
-                selectedMuscleGroup = id
+                selectedMuscleGroup = id,
+                selectedDifficulty = difficulty,
+                searchName = search
             };
 
             return View(model);
