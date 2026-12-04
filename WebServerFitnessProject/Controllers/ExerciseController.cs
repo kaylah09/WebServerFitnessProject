@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebServerFitnessProject.Models;
 
@@ -7,6 +8,8 @@ namespace WebServerFitnessProject.Controllers
     public class ExerciseController : Controller
     {
         private readonly DatabaseContext context;
+        {
+            private DatabaseContext context;
 
         public ExerciseController(DatabaseContext ctx)
         {
@@ -14,24 +17,20 @@ namespace WebServerFitnessProject.Controllers
         }
 
         public IActionResult ExerciseLibrary(int id = 0)
-        {
-            List<Exercise> exercises;
 
-            if (id == 0)
+            if (id == "All")
+            List<Exercise> exercises;
+            if (id == "All")
             {
-                exercises = context.Exercises
-                    .Include(e => e.MuscleGroup)
-                    .OrderBy(e => e.ExerciseId)
-                    .ToList();
+                    .OrderBy(e => e.Name).ToList();
             }
+        }
+
             else
             {
-                exercises = context.Exercises
-                    .Include(e => e.MuscleGroup)
-                    .Where(e => e.MuscleGroupId == id)
-                    .OrderBy(e => e.Name)
-                    .ToList();
-            }
+                    .Where(e => e.MuscleGroup.Name == id)
+                    .OrderBy(e => e.Name).ToList();
+                    .Where (e => e.MuscleGroup.Name == id)
 
             var model = new ExerciseLibraryViewModel
             {
@@ -43,6 +42,8 @@ namespace WebServerFitnessProject.Controllers
             };
 
             return View(model);
+            MuscleGroups = MuscleGroups,
+            selectedMuscleGroup = id
         }
     }
 }

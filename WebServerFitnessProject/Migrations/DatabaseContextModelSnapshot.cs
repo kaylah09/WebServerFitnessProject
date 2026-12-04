@@ -54,6 +54,170 @@ namespace WebServerFitnessProject.Migrations
                     b.HasIndex("MuscleGroupId");
 
                     b.ToTable("Exercises");
+
+                    b.HasData(
+                        new
+                        {
+                            ExerciseId = 1,
+                            Description = "Press a barbell upward while lying on a bench.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Barbell",
+                            MuscleGroupId = 1,
+                            Name = "Bench Press"
+                        },
+                        new
+                        {
+                            ExerciseId = 2,
+                            Description = "Lower and raise your body using your arms.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Bodyweight",
+                            MuscleGroupId = 1,
+                            Name = "Push-Up"
+                        },
+                        new
+                        {
+                            ExerciseId = 3,
+                            Description = "Bring dumbbells together above your chest.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 1,
+                            Name = "Chest Fly"
+                        },
+                        new
+                        {
+                            ExerciseId = 4,
+                            Description = "Pull the cable bar toward your upper chest.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Cable Machine",
+                            MuscleGroupId = 2,
+                            Name = "Lat Pulldown"
+                        },
+                        new
+                        {
+                            ExerciseId = 5,
+                            Description = "Pull your body upward toward an overhead bar.",
+                            DifficultyLevel = "Advanced",
+                            Equipment = "Pull-Up Bar",
+                            MuscleGroupId = 2,
+                            Name = "Pull-Up"
+                        },
+                        new
+                        {
+                            ExerciseId = 6,
+                            Description = "Pull a barbell toward your torso while bent forward.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Barbell",
+                            MuscleGroupId = 2,
+                            Name = "Bent-Over Row"
+                        },
+                        new
+                        {
+                            ExerciseId = 7,
+                            Description = "Lower your hips by bending your knees and return to standing.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Barbell",
+                            MuscleGroupId = 3,
+                            Name = "Squat"
+                        },
+                        new
+                        {
+                            ExerciseId = 8,
+                            Description = "Push a weighted platform away using your legs.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Leg Press Machine",
+                            MuscleGroupId = 3,
+                            Name = "Leg Press"
+                        },
+                        new
+                        {
+                            ExerciseId = 9,
+                            Description = "Step forward and lower your body by bending both knees.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Bodyweight",
+                            MuscleGroupId = 3,
+                            Name = "Lunge"
+                        },
+                        new
+                        {
+                            ExerciseId = 10,
+                            Description = "Curl dumbbells upward by bending your elbows.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 4,
+                            Name = "Bicep Curl"
+                        },
+                        new
+                        {
+                            ExerciseId = 11,
+                            Description = "Push a cable attachment downward by extending your elbows.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Cable Machine",
+                            MuscleGroupId = 4,
+                            Name = "Tricep Pushdown"
+                        },
+                        new
+                        {
+                            ExerciseId = 12,
+                            Description = "Curl dumbbells upward with your palms facing inward.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 4,
+                            Name = "Hammer Curl"
+                        },
+                        new
+                        {
+                            ExerciseId = 13,
+                            Description = "Press dumbbells upward above your head.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 5,
+                            Name = "Shoulder Press"
+                        },
+                        new
+                        {
+                            ExerciseId = 14,
+                            Description = "Raise dumbbells outward to shoulder height.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 5,
+                            Name = "Lateral Raise"
+                        },
+                        new
+                        {
+                            ExerciseId = 15,
+                            Description = "Raise dumbbells forward to shoulder height.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Dumbbells",
+                            MuscleGroupId = 5,
+                            Name = "Front Raise"
+                        },
+                        new
+                        {
+                            ExerciseId = 16,
+                            Description = "Hold your body in a straight position using your forearms and toes.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Bodyweight",
+                            MuscleGroupId = 6,
+                            Name = "Plank"
+                        },
+                        new
+                        {
+                            ExerciseId = 17,
+                            Description = "Lift your shoulders off the floor using your abdominal muscles.",
+                            DifficultyLevel = "Beginner",
+                            Equipment = "Bodyweight",
+                            MuscleGroupId = 6,
+                            Name = "Crunch"
+                        },
+                        new
+                        {
+                            ExerciseId = 18,
+                            Description = "Rotate your torso from side to side while seated.",
+                            DifficultyLevel = "Intermediate",
+                            Equipment = "Bodyweight",
+                            MuscleGroupId = 6,
+                            Name = "Russian Twist"
+                        });
                 });
 
             modelBuilder.Entity("WebServerFitnessProject.Models.ExerciseRoutine", b =>
@@ -100,6 +264,38 @@ namespace WebServerFitnessProject.Migrations
                     b.HasKey("MuscleGroupId");
 
                     b.ToTable("MuscleGroups");
+
+                    b.HasData(
+                        new
+                        {
+                            MuscleGroupId = 1,
+                            Name = "Chest"
+                        },
+                        new
+                        {
+                            MuscleGroupId = 2,
+                            Name = "Back"
+                        },
+                        new
+                        {
+                            MuscleGroupId = 3,
+                            Name = "Legs"
+                        },
+                        new
+                        {
+                            MuscleGroupId = 4,
+                            Name = "Arms"
+                        },
+                        new
+                        {
+                            MuscleGroupId = 5,
+                            Name = "Shoulders"
+                        },
+                        new
+                        {
+                            MuscleGroupId = 6,
+                            Name = "Core"
+                        });
                 });
 
             modelBuilder.Entity("WebServerFitnessProject.Models.ScheduledWorkout", b =>
