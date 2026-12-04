@@ -13,22 +13,22 @@ namespace WebServerFitnessProject.Controllers
             context = ctx;
         }
 
-        public IActionResult ExerciseLibrary(int id = 0)
+        public IActionResult ExerciseLibrary(string id = "All")
         {
             List<Exercise> exercises;
 
-            if (id == 0)
+            if (id == "All")
             {
                 exercises = context.Exercises
                     .Include(e => e.MuscleGroup)
-                    .OrderBy(e => e.ExerciseId)
+                    .OrderBy(e => e.Name)
                     .ToList();
             }
             else
             {
                 exercises = context.Exercises
                     .Include(e => e.MuscleGroup)
-                    .Where(e => e.MuscleGroupId == id)
+                    .Where(e => e.MuscleGroup.Name == id)
                     .OrderBy(e => e.Name)
                     .ToList();
             }
@@ -39,6 +39,7 @@ namespace WebServerFitnessProject.Controllers
                 MuscleGroups = context.MuscleGroups
                     .OrderBy(m => m.Name)
                     .ToList(),
+
                 selectedMuscleGroup = id
             };
 

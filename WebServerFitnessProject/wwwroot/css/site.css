@@ -135,3 +135,120 @@ body {
     font-size: 30px;
     margin-bottom: 20px;
 }
+.muscle-group-select:focus {
+    background-color: transparent;
+    color: white;
+    border-color: #c4b5fd;
+    box-shadow: none;
+}
+.muscle-group-select {
+    background-color: transparent;
+    border: 1px solid #808080;
+    border-radius: 20px;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    max-width: 500px;
+}
+
+.muscle-group-select option {
+    background-color: #1c1c24;
+    color: white;
+}
+
+.exercise-table {
+    width: 100%;
+    color: white;
+    background-color: #1c1c24;
+    border-radius: 10px;
+}
+
+
+    .exercise-table th,
+    .exercise-table td {
+        padding: 15px 20px;
+        text-align: left;
+        border-bottom: 1px solid #383842;
+    }.exercise-table th{
+   color:  #c4b5fd;
+   
+ }
+
+.exercise-description {
+    font-size: 14px;
+    color: #a1a1aa;
+    margin-top: 5px;
+}
+
+.exercise-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #93c5fd;
+}
+.pink {
+    color: #f472b6;
+}
+
+.green {
+    color: #86efac;
+}
+
+.red {
+    color: #f87171;
+}
+.difficulty {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.beginner {
+    color: #86efac;
+    background-color: #193b2c;
+}
+
+.intermediate {
+    color: #f472b6;
+    background-color: #44243b;
+}
+
+.advanced {
+    color: #c4b5fd;
+    background-color: #30234e;
+}
+
+.routine-banner {
+    background:linear-gradient(135deg, #672b53, #40265d, #242e51);
+    padding: 40px;
+    border-radius: 12px;
+    color: white;
+}
+
+.routine-card {
+    background-color: #1c1c24;
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    color: white;
+}
+
+.routine-name {
+    color: #c4b5fd;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.routine-icon {
+    color: #c4b5fd;
+    font-size: 32px;
+}
+
+.routine-card hr {
+    border-color: #71717a;
+}
+.workout-heading{
+    color: white;
+}

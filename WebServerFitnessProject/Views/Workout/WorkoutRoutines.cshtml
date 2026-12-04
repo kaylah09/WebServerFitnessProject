@@ -1,0 +1,56 @@
+﻿@model List<ExerciseRoutine>
+
+@{
+    ViewData["Title"] = "Workout Routines";
+}
+
+<div class="routine-banner text-center">
+    <h1>Workout Routines</h1>
+    <p>Find a workout routine that fits your fitness goals.</p>
+</div>
+
+<h3 class="workout-heading mt-4 mb-3">Explore Routines</h3>
+
+<div class="row g-4">
+
+    @foreach (var category in Model.GroupBy(e => e.WorkoutCategory.Name))
+    {
+        <div class="col-md-4">
+
+            <div class="card routine-card h-100">
+                <div class="card-body">
+
+                    <i class="fa-solid fa-dumbbell routine-icon"></i>
+
+                    <h3 class="routine-name">
+                        @category.Key
+                    </h3>
+
+                    <hr />
+
+                    @foreach (var e in category)
+                    {
+                        <div class="mb-3">
+                            <div class="exercise-name">
+                                @e.Exercise.Name
+                            </div>
+
+                            <div class="exercise-description">
+                                @e.Sets sets × @e.Reps reps
+                            </div>
+                        </div>
+                    }
+
+                    <hr />
+
+                    <p class="exercise-description">
+                        @category.Count() exercises
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -11,12 +11,54 @@
     <p>Explore our collection of exercises designed to help you achieve your fitness goals.</p>
  </div>
 
-<div class="muscle-group-dropdown"> 
-    <label>
-        
-    </label>
-
-    <select>
+    <form  asp-controller="Exercise" asp-action="ExerciseLibrary" method="get">
+    <select name="id" class="form-select muscle-group-select " onchange="this.form.submit()">
+        <option value="All" selected="@(Model.selectedMuscleGroup == "All")">All Exercises</option>
+        @foreach (MuscleGroup m in Model.MuscleGroups)
+            {
+            <option value = "@m.Name"   selected="@(Model.selectedMuscleGroup == m.Name)">
+                @m.Name
+            </option>
+        }        
         
     </select>
+</form>
+
+
+<div>
+    <table class="exercise-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Muscle Group</th>
+                <th>Difficulty</th>
+                <th>Equipment</th>
+            </tr>
+        </thead>
+        @foreach (Exercise e in Model.Exercises)
+        {
+             <tr>
+                        <td>
+                            <div class="exercise-name">
+                                @e.Name
+                            </div>
+                            <div class="exercise-description">
+                                @e.Description
+                            </div>
+                         </td>
+                        <td>@e.MuscleGroup.Name</td>
+                        <td>
+                            <span class="difficulty @(e.DifficultyLevel == "Beginner" ? "beginner" : e.DifficultyLevel == "Intermediate" ? "intermediate" : "advanced")">
+                              @e.DifficultyLevel
+                             </span>
+                        </td>
+                        <td>@e.Equipment</td>
+            </tr>
+        }
+
+    </table>
+
+
+
+
 </div>
