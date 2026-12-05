@@ -26,6 +26,10 @@
                         @category.Key
                     </h3>
 
+                    <p class="exercise-description">
+                        @category.Count() exercises
+                    </p>
+
                     <hr />
 
                     @foreach (var e in category)
@@ -33,7 +37,14 @@
                         <div class="mb-3">
                             <div class="exercise-name">
                                 @e.Exercise.Name
+
+
+                                <span class="difficulty @(e.Exercise.DifficultyLevel == "Beginner" ? "beginner" : e.Exercise.DifficultyLevel == "Intermediate" ? "intermediate" : "advanced")">
+                                    @e.Exercise.DifficultyLevel
+                                </span>
+
                             </div>
+
 
                             <div class="exercise-description">
                                 @e.Sets sets × @e.Reps reps
@@ -41,11 +52,6 @@
                         </div>
                     }
 
-                    <hr />
-
-                    <p class="exercise-description">
-                        @category.Count() exercises
-                    </p>
 
                 </div>
             </div>

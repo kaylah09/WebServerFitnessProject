@@ -12,21 +12,56 @@
  </div>
 
     <form  asp-controller="Exercise" asp-action="ExerciseLibrary" method="get">
-    <select name="id" class="form-select muscle-group-select " onchange="this.form.submit()">
-        <option value="All" selected="@(Model.selectedMuscleGroup == "All")">All Exercises</option>
-        @foreach (MuscleGroup m in Model.MuscleGroups)
-            {
-            <option value = "@m.Name"   selected="@(Model.selectedMuscleGroup == m.Name)">
-                @m.Name
-            </option>
-        }        
+
+    <div class="row g-3 my-3">
+
+        <div class="col-lg-4 col-12">
+
+            <input type="text" name="search" value="@Model.searchName" class="form-control name-search-input" placeholder="Search name..." />
+
+        </div>
+
+        <div class="col-lg-4 col-12">
+
+            <select name="id" class="form-select muscle-group-select" onchange="this.form.submit()">
+
+                <option value="All" selected="@(Model.selectedMuscleGroup == "All")">All Exercises</option>
+                @foreach (MuscleGroup m in Model.MuscleGroups)
+                    {
+                    <option value = "@m.Name"   selected="@(Model.selectedMuscleGroup == m.Name)">
+                        @m.Name
+                    </option>
+                }        
         
-    </select>
+            </select>
+
+        </div>
+
+        <div class="col-lg-4 col-12">
+
+            <select name="difficulty" class="form-select difficulty-group-select" onchange="this.form.submit()">
+
+                <option value="All" selected="@(Model.selectedDifficulty == "All")">All Difficulties</option>
+                @foreach (string d in Model.Difficulties)
+                {
+                    <option value="@d" selected="@(Model.selectedDifficulty == d)">
+                        @d
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary">Search</button>
+
 </form>
 
 
 <div>
-    <table class="exercise-table">
+    <table class="exercise-table mt-3">
         <thead>
             <tr>
                 <th>Name</th>
